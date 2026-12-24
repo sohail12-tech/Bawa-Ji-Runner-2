@@ -49,7 +49,14 @@ jobs:
 
       - name: Install Node Dependencies
         run: npm install
-
+      - name: Check Project Files
+        run: |
+          echo "PROJECT ROOT:"
+          ls -la
+          echo "SEARCHING FOR MAIN.TSX:"
+          find . -type f -iname "main.tsx"
+          echo "SEARCHING FOR APP.TSX:"
+          find . -type f -iname "App.tsx"
       - name: Build Web Game
         run: npm run build
 
