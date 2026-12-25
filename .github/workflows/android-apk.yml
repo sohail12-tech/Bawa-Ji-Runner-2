@@ -65,7 +65,35 @@ jobs:
 
           mv audioManager.ts characterLoader.ts cityLoader.ts dialogueSystem.ts entities.ts environments.ts runnerEngine.ts storage.ts textures.ts types.ts src/game/
 
-          mv CharacterPreview.tsx CharacterSelect.tsx CitySelect.tsx DownloadModal.tsx GameHUD.tsx GameOverModal.tsx HighScoresModal.tsx HussainSplash.tsx MainMenu.tsx MissionsModal.tsx RewardsModal.tsx SettingsModal.tsx src/components/
+      - name: Check Project Files
+        run: |
+          echo "PROJECT ROOT:"
+          ls -la
+          echo "SEARCHING FOR MAIN.TSX:"
+          find . -type f -iname "main.tsx"
+          echo "SEARCHING FOR APP.TSX:"
+          find . -type f -iname "App.tsx"
+
+      - name: Restore Original Source Folders
+        run: |
+          mkdir -p src/game src/components
+
+          for file in App.tsx main.tsx index.css; do
+            if [ -f "$file" ]; then mv "$file" src/; fi
+          done
+
+          for file in audioManager.ts characterLoader.ts cityLoader.ts dialogueSystem.ts entities.ts environments.ts runnerEngine.ts storage.ts textures.ts types.ts; do
+            if [ -f "$file" ]; then mv "$file" src/game/; fi
+          done
+
+          for file in CharacterPreview.tsx CharacterSelect.tsx CitySelect.tsx DownloadModal.tsx GameHUD.tsx GameOverModal.tsx HighScoresModal.tsx HussainSplash.tsx MainMenu.tsx MissionsModal.tsx RewardsModal.tsx SettingsModal.tsx; do
+            if [ -f "$file" ]; then mv "$file" src/components/; fi
+          done
+
+      - name: Build Web Game
+        run: npm run build
+
+         
       - name: Build Web Game
         run: npm run build
 
